@@ -1,44 +1,53 @@
 package practice;
 
-
-import java.security.cert.X509Certificate;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 public class Main {
-    static int N;
-    static char[] chars;
-    static List<String> result;
-
-    static void gen(int pos) {
-        if(pos == N) {
-            result.add(new String(chars));
-            return;
+    public static void main(String[] args) {
+        Scanner scanner= new Scanner(System.in);
+        int N = scanner.nextInt();
+        int[] A = new int[N];
+        for(int i = 0; i < N; i++) {
+            A[i] = i + 1;
         }
 
-        chars[pos] = 'A';
-        gen(pos + 1);
-        chars[pos] = 'B';
-        gen(pos + 1);
-    }
+        int count = 1;
 
-
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        int t = scanner.nextInt();
-        while(t-- > 0 ){
-            N = scanner.nextInt();
-            chars = new char[N];
-            result = new ArrayList<>();
-
-            result.clear();
-
-            gen(0);
-            for(int i = 0; i < result.size(); i++) {
-                System.out.print(result.get(i) + " ");
+        while(true) {
+            System.out.print(count + ": ");
+            for(int  i = 0; i < N; i++) {
+                System.out.print(A[i] + " ");
             }
             System.out.println();
+
+            int i = N - 2;
+            while(i >= 0 && A[i] > A[i + 1]) {
+                i--;
+            }
+
+            if(i < 0) break;
+
+            int j = N - 1;
+            while(A[i] > A[j]) {
+                j--;
+            }
+
+            int temp = A[i];
+            A[i] = A[j];
+            A[j] = temp;
+
+            int left = i + 1;
+            int right = N - 1;
+            while(left < right) {
+                temp = A[left];
+                A[left] = A[right];
+                A[right] = temp;
+                right--;
+                left++;
+            }
+            count++;
+
         }
     }
 }
